@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>🏭 Sistema Carrocerías</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#/" class="nav-link">Dashboard</a></li>
+                    <li><a href="#/cotizacion" class="nav-link">Cotización</a></li>
+                    <li><a href="#/mantenimiento" class="nav-link">Mantenimiento</a></li>
+                    <li><a href="#/cronograma" class="nav-link">Cronograma</a></li>
+                    <li><a href="#/maquinaria" class="nav-link">Máquinas</a></li>
+                    <li><a href="#/procesos" class="nav-link">Procesos</a></li>
+                    <li><a href="#/costos" class="nav-link">Costos</a></li>
+                    <li><a href="#/usuarios" class="nav-link">Usuarios</a></li>
+                    <li><a href="#/logout" class="nav-link logout">Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div id="view-container"></div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Sistema de Carrocerías. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/spa-router.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/cotizador.js"></script>
+    <script src="/static/js/mantenimiento.js"></script>
+    <script src="/static/js/cronograma.js"></script>
+    <script src="/static/js/maquinaria.js"></script>
+    <script src="/static/js/proceso.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+@echo off
+echo Deteniendo procesos Python...
+taskkill /F /IM python.exe /T 2>nul
+timeout /t 2 /nobreak
+echo Iniciando servidor...
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000

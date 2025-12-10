@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máquinas - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="#" class="active">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="#" class="active">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 class="card-title">⚙️ Máquinas Registradas</h1>
+                <button class="btn btn-primary" onclick="abrirFormularioMaquina()">+ Nueva Máquina</button>
+            </div>
+
+            <!-- FILTERS -->
+            <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                <input type="text" id="filtroNombre" placeholder="Filtrar por nombre...">
+                <select id="filtroTipo">
+                    <option value="">Todos los tipos</option>
+                    <option value="Soldadura">Soldadura</option>
+                    <option value="Mecanizado">Mecanizado</option>
+                    <option value="Torneado">Torneado</option>
+                    <option value="Neumática">Neumática</option>
+                </select>
+            </div>
+
+            <!-- TABLA DE MÁQUINAS -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Marca</th>
+                        <th>Estado</th>
+                        <th>Costo de la Máquina</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMaquinas"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL FORMULARIO -->
+    <div id="modalMaquina" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nueva Máquina</h2>
+                <button class="modal-close" onclick="cerrarModal('modalMaquina')">&times;</button>
+            </div>
+
+            <form id="formMaquina">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Código</label>
+                        <input type="text" id="codigo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="tipo" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Soldadura">Soldadura</option>
+                            <option value="Mecanizado">Mecanizado</option>
+                            <option value="Torneado">Torneado</option>
+                            <option value="Neumática">Neumática</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <input type="text" id="marca" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" id="modelo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Potencia</label>
+                        <input type="text" id="potencia" placeholder="ej: 500A">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Costo de Adquisición (S/)</label>
+                    <input type="number" id="costoAdquisicion" step="0.01" required>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar Máquina</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalMaquina')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/maquinas.js?v=2024-12-09"></script>
+</body>
+</html>

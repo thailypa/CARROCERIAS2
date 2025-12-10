@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="#dashboard">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">📊 Dashboard del Sistema</h1>
+            </div>
+
+            <!-- STATS GRID -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-label">Cotizaciones Totales</div>
+                    <div class="stat-value" id="totalCotizaciones">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Mantenimientos Completados</div>
+                    <div class="stat-value" id="mantenimientosCompletados">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Procesos Activos</div>
+                    <div class="stat-value" id="procesosActivos">0</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-label">Cronogramas Activos</div>
+                    <div class="stat-value" id="cronogramasActivos">0</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-label">Máquinas Disponibles</div>
+                    <div class="stat-value" id="totalMaquinas">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Máquinas Activas</div>
+                    <div class="stat-value" id="maquinasActivas">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Mantenimientos Pendientes</div>
+                    <div class="stat-value" id="mantenimientosPendientes">0</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-label">Ingresos Totales</div>
+                    <div class="stat-value" id="ingresosTotales">S/ 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🚀 Acciones Rápidas</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <a href="cotizaciones.html" class="btn btn-primary">+ Nueva Cotización</a>
+                <a href="maquinas.html" class="btn btn-secondary">+ Nueva Máquina</a>
+                <a href="procesos.html" class="btn btn-secondary">+ Nuevo Proceso</a>
+                <a href="mantenimiento.html" class="btn btn-warning">+ Mantenimiento</a>
+                <a href="cronogramas.html" class="btn btn-secondary">+ Cronograma</a>
+                <a href="usuarios.html" class="btn btn-secondary">+ Usuario</a>
+            </div>
+        </div>
+
+        <!-- GRÁFICOS -->
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+             <!-- GRÁFICO 1: Estado de Cotizaciones -->
+             <div class="card">
+                 <div class="card-header">
+                     <h3 class="card-title">📊 Estado de Cotizaciones</h3>
+                 </div>
+                 <div style="position: relative; height: 300px; width: 100%;">
+                     <canvas id="chartEstadoCotizaciones"></canvas>
+                 </div>
+             </div>
+
+             <!-- GRÁFICO 2: Distribución de Costos -->
+              <div class="card">
+                  <div class="card-header">
+                      <h3 class="card-title">💰 Distribución de Costos</h3>
+                  </div>
+                  <div style="position: relative; height: 300px;">
+                      <canvas id="chartCostos" width="400" height="300"></canvas>
+                  </div>
+              </div>
+
+              <!-- GRÁFICO 3: Estado de Cronogramas -->
+              <div class="card">
+                  <div class="card-header">
+                      <h3 class="card-title">📅 Estado de Cronogramas</h3>
+                  </div>
+                  <div style="position: relative; height: 300px;">
+                      <canvas id="chartCronogramas" width="400" height="300"></canvas>
+                  </div>
+              </div>
+         </div>
+
+         <!-- GRÁFICO 4: Total de Cotizaciones por Mes -->
+         <div class="card" style="margin-top: 1.5rem;">
+             <div class="card-header">
+                 <h3 class="card-title">📈 Cotizaciones por Mes</h3>
+             </div>
+             <div style="position: relative; height: 300px;">
+                 <canvas id="chartCotizacionesMes"></canvas>
+             </div>
+         </div>
+
+        <!-- GRÁFICO 4: Costos por Categoría (full width) -->
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">📈 Costos por Categoría</h3>
+            </div>
+            <div style="position: relative; height: 300px;">
+                <canvas id="chartCategoria" width="800" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- GRÁFICO 5: Costo de Mantenimiento por Máquinas (full width) -->
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">🔧 Costo de Mantenimiento por Máquinas</h3>
+            </div>
+            <div style="position: relative; height: 400px;">
+                <canvas id="chartMaquinaMantenimiento" width="800" height="400"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/dashboard.js?v=2024-12-09"></script>
+</body>
+</html>

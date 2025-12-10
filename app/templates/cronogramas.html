@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronogramas - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="#" class="active">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between;">
+                <h1 class="card-title">📅 Cronogramas de Producción</h1>
+                <button class="btn btn-primary" onclick="abrirFormulario()">+ Nuevo Cronograma</button>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Descripción</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Duración</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo Cronograma</h2>
+                <button class="modal-close" onclick="cerrarModal('modal')">&times;</button>
+            </div>
+            <form id="forma">
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <input type="text" id="descripcion" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha Inicio</label>
+                        <input type="date" id="inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Fin</label>
+                        <input type="date" id="fin" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="estado" required>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_progreso">En Progreso</option>
+                        <option value="completado">Completado</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/cronogramas.js?v=2024-12-09"></script>
+</body>
+</html>

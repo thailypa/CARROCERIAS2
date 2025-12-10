@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="#" class="active">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="#" class="active">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between;">
+                <h1 class="card-title">👥 Gestión de Usuarios</h1>
+                <button class="btn btn-primary" onclick="abrirFormulario()">+ Nuevo Usuario</button>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo Usuario</h2>
+                <button class="modal-close" onclick="cerrarModal('modal')">&times;</button>
+            </div>
+            <form id="forma">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="rol" required>
+                        <option value="usuario">Usuario</option>
+                        <option value="vendedor">Vendedor</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/usuarios.js?v=2024-12-09"></script>
+</body>
+</html>

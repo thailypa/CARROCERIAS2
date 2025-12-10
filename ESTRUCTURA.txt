@@ -1,0 +1,359 @@
+================================================================================
+            SISTEMA DE GESTIÓN DE CARROCERÍAS - ESTRUCTURA COMPLETA
+================================================================================
+
+CARPETA RAÍZ: carrocerias-system/
+─────────────────────────────────────────────────────────────────────────────
+
+📋 ARCHIVOS DE CONFIGURACIÓN
+├── .env.example              → Variables de entorno (ejemplo)
+├── .gitignore               → Archivos ignorados por git
+├── requirements.txt         → Dependencias Python (pip install -r)
+├── LICENSE                  → Licencia MIT
+├── README.md                → Documentación principal
+├── SETUP.md                 → Guía de instalación y configuración
+├── INICIO.md                → Inicio rápido
+└── ESTRUCTURA.txt           → Este archivo
+
+⚙️ SCRIPTS DE EJECUCIÓN
+├── run.bat                  → Script para Windows
+└── run.sh                   → Script para Linux/macOS
+
+🧪 PRUEBAS E INICIALIZACIÓN
+├── init_db.py               → Inicializa BD con datos de ejemplo
+└── test_api.py              → Script para testear endpoints
+
+================================================================================
+                            BACKEND - FASTAPI
+================================================================================
+
+📁 app/                      → Directorio principal del backend
+│
+├── __init__.py              → Inicializador Python
+├── main.py                  → ⭐ PUNTO DE ENTRADA DEL SERVIDOR
+├── database.py              → Conexión a BD (SQLite/PostgreSQL)
+│
+│
+├── 📁 core/                 → Configuración y seguridad
+│   ├── __init__.py
+│   ├── config.py            → Variables de configuración
+│   └── security.py          → JWT, hashing de contraseñas, autenticación
+│
+│
+├── 📁 models/               → Modelos de Base de Datos (ORM SQLAlchemy)
+│   ├── __init__.py
+│   ├── usuario.py           → Tabla: usuarios (login, roles)
+│   ├── cotizacion.py        → Tabla: cotizaciones (clientes, precios)
+│   ├── maquinaria.py        → Tabla: máquinas (inventario)
+│   ├── mantenimiento.py     → Tabla: mantenimiento (preventivo/correctivo)
+│   ├── cronograma.py        → Tabla: cronogramas (seguimiento de proyectos)
+│   ├── proceso.py           → Tabla: procesos productivos (fases)
+│   └── costos.py            → Tabla: costos (análisis)
+│
+│
+├── 📁 routers/              → Endpoints de la API (CRUD)
+│   ├── __init__.py
+│   ├── usuarios_router.py   → POST /api/usuarios/registro (login, usuarios)
+│   ├── cotizacion_router.py → CRUD /api/cotizaciones (crear, editar, listar)
+│   ├── maquinaria_router.py → CRUD /api/maquinaria
+│   ├── mantenimiento_router.py → CRUD /api/mantenimiento
+│   ├── cronograma_router.py → CRUD /api/cronogramas
+│   ├── proceso_router.py    → CRUD /api/procesos
+│   ├── costos_router.py     → CRUD /api/costos
+│   └── dashboard_router.py  → GET /api/dashboard (estadísticas)
+│
+│
+├── 📁 schemas/              → Validación de datos (Pydantic)
+│   ├── __init__.py
+│   ├── usuario_schema.py    → UsuarioCreate, UsuarioResponse, LoginRequest
+│   └── cotizacion_schema.py → CotizacionCreate, CotizacionUpdate, CotizacionResponse
+│   (Nota: Más schemas se pueden agregar por módulo)
+│
+│
+├── 📁 services/             → Lógica de negocio (funciones complejas)
+│   └── __init__.py
+│   (Directorio para agregar servicios de cálculos, generadores, etc.)
+│
+│
+└── 📁 utils/                → Funciones auxiliares
+    └── __init__.py
+    (Directorio para helpers, formatters, etc.)
+
+
+================================================================================
+                           FRONTEND - ESTÁTICA
+================================================================================
+
+📁 static/                   → Archivos estáticos del cliente
+
+├── 📁 css/                  → Estilos CSS
+│   ├── styles.css           → Estilos principales (navbar, forms, tables)
+│   ├── dashboard.css        → Estilos del dashboard (cards, grillas, badges)
+│   └── responsive.css       → Media queries (móvil, tablet, desktop)
+│   
+│   Incluye:
+│   - Navbar sticky con gradiente
+│   - Formularios con validación visual
+│   - Tablas responsivas
+│   - Cards y badges de estado
+│   - Grid para dashboard (4 columnas en desktop)
+│   - Breakpoints: 768px (tablet), 480px (móvil)
+
+│
+└── 📁 js/                   → JavaScript
+    ├── spa-router.js        → ⭐ ROUTER SPA (hash-based routing)
+    │                        Maneja:
+    │                        - Navegación entre páginas
+    │                        - Llamadas a API (fetch)
+    │                        - Sistema de alertas
+    │                        - Caching de vistas
+    │
+    ├── dashboard.js         → Lógica del dashboard (módulo vacío)
+    ├── cotizador.js         → Lógica cotizaciones
+    ├── mantenimiento.js     → Lógica mantenimiento
+    ├── cronograma.js        → Lógica cronogramas
+    ├── maquinaria.js        → Lógica máquinas
+    └── proceso.js           → Lógica procesos
+
+
+================================================================================
+                            PLANTILLAS HTML
+================================================================================
+
+📁 templates/                → Archivos HTML
+└── index.html               → ⭐ PÁGINA PRINCIPAL (SPA)
+
+   Contiene:
+   - Navbar con menú de navegación
+   - Contenedor dinámico (#view-container)
+   - Footer
+   - Carga de todos los JS módulos
+
+
+================================================================================
+                         ESTRUCTURA DE BASE DE DATOS
+================================================================================
+
+📊 TABLAS (SQLite por defecto, configurable a PostgreSQL)
+
+1. USUARIOS (usuarios)
+   - id, nombre, email, password, rol, activo, fecha_creacion
+   - Roles: admin, vendedor, usuario
+
+2. COTIZACIONES (cotizaciones)
+   - id, numero, cliente, email, telefono, tipo_carroceria
+   - Dimensiones: largo, ancho, altura
+   - Costos: material, mano_obra, otros, subtotal, impuestos, total
+   - Estado: pendiente, aprobada, rechazada, cancelada
+   - Relación: usuario_id
+
+3. MAQUINARIA (maquinaria)
+   - id, nombre, codigo, descripcion, tipo, modelo, marca
+   - Especificaciones: potencia, capacidad
+   - Costos: adquisicion, mantenimiento_mensual, operacion_hora
+   - Estado: activa/inactiva
+   - Fechas: adquisicion, ultimo_mantenimiento, proxima_mantencion
+
+4. MANTENIMIENTO (mantenimientos)
+   - id, maquinaria_id, tipo, descripcion
+   - Costos: repuestos, mano_obra, total
+   - Fechas: programada, realizacion
+   - Estado: pendiente, en_progreso, completado
+   - Responsable, horas_mano_obra, notas
+
+5. CRONOGRAMAS (cronogramas)
+   - id, cotizacion_id, nombre, descripcion
+   - Fase: diseño, materiales, producción, acabado, entrega
+   - Fechas: inicio, fin_planificada, fin_real
+   - Avance: porcentaje, estado
+   - Responsable, observaciones
+
+6. PROCESOS PRODUCTIVOS (procesos_productivos)
+   - id, nombre, descripcion, orden, tipo
+   - Estimaciones: tiempo_estimado_horas, personal_requerido
+   - Maquinaria y materiales requeridos
+   - Criterios de aceptación, frecuencia de inspección
+
+7. COSTOS (costos)
+   - id, cotizacion_id, categoria, descripcion
+   - Valores: costo_unitario, cantidad, costo_total
+   - Detalles: proveedor, factura, fecha_adquisicion
+   - Análisis: porcentaje_del_total, estado
+
+
+================================================================================
+                             ENDPOINTS API
+================================================================================
+
+BASE URL: http://localhost:8000
+
+USUARIOS
+├── POST   /api/usuarios/registro         → Registrar usuario
+├── POST   /api/usuarios/login            → Iniciar sesión (JWT)
+├── GET    /api/usuarios/                 → Listar todos
+├── GET    /api/usuarios/{id}             → Obtener uno
+└── DELETE /api/usuarios/{id}             → Eliminar usuario
+
+COTIZACIONES
+├── POST   /api/cotizaciones/             → Crear cotización
+├── GET    /api/cotizaciones/             → Listar todas
+├── GET    /api/cotizaciones/{id}         → Obtener una
+├── PUT    /api/cotizaciones/{id}         → Actualizar
+└── DELETE /api/cotizaciones/{id}         → Eliminar
+
+MAQUINARIA
+├── POST   /api/maquinaria/               → Crear máquina
+├── GET    /api/maquinaria/               → Listar máquinas activas
+├── GET    /api/maquinaria/{id}           → Obtener una
+├── PUT    /api/maquinaria/{id}           → Actualizar
+└── DELETE /api/maquinaria/{id}           → Desactivar
+
+MANTENIMIENTO
+├── POST   /api/mantenimiento/            → Crear mantenimiento
+├── GET    /api/mantenimiento/            → Listar todos
+├── GET    /api/mantenimiento/{id}        → Obtener uno
+├── PUT    /api/mantenimiento/{id}        → Actualizar
+└── DELETE /api/mantenimiento/{id}        → Eliminar
+
+CRONOGRAMAS
+├── POST   /api/cronogramas/              → Crear cronograma
+├── GET    /api/cronogramas/              → Listar todos
+├── GET    /api/cronogramas/{id}          → Obtener uno
+├── PUT    /api/cronogramas/{id}          → Actualizar
+└── DELETE /api/cronogramas/{id}          → Eliminar
+
+PROCESOS PRODUCTIVOS
+├── POST   /api/procesos/                 → Crear proceso
+├── GET    /api/procesos/                 → Listar activos
+├── GET    /api/procesos/{id}             → Obtener uno
+├── PUT    /api/procesos/{id}             → Actualizar
+└── DELETE /api/procesos/{id}             → Desactivar
+
+COSTOS
+├── POST   /api/costos/                   → Crear costo
+├── GET    /api/costos/                   → Listar todos
+├── GET    /api/costos/{id}               → Obtener uno
+├── PUT    /api/costos/{id}               → Actualizar
+└── DELETE /api/costos/{id}               → Eliminar
+
+DASHBOARD
+└── GET    /api/dashboard/                → Obtener estadísticas
+
+SISTEMA
+├── GET    /                              → Mensaje de bienvenida
+└── GET    /health                        → Verificar servidor
+
+
+================================================================================
+                           FLUJO DE FUNCIONAMIENTO
+================================================================================
+
+1. CLIENTE (Browser)
+   └─ Carga index.html
+      └─ Carga CSS (styles.css, dashboard.css, responsive.css)
+      └─ Carga JS (spa-router.js y módulos)
+
+2. SPA ROUTER
+   └─ Escucha cambios de URL (hash #/)
+   └─ Renderiza vista correspondiente
+   └─ Llama API con fetch()
+
+3. API (Backend)
+   └─ FastAPI recibe request
+   └─ Router valida datos (Pydantic)
+   └─ Ejecuta lógica en router
+   └─ Accede BD (SQLAlchemy)
+   └─ Devuelve JSON
+
+4. CLIENTE
+   └─ Recibe JSON
+   └─ Actualiza DOM
+   └─ Muestra alertas
+
+
+================================================================================
+                          DEPENDENCIAS INSTALADAS
+================================================================================
+
+fastapi              → Framework web moderno
+uvicorn              → Servidor ASGI
+sqlalchemy           → ORM para base de datos
+pydantic             → Validación de datos
+python-dotenv        → Variables de entorno
+passlib              → Hashing de contraseñas
+python-jose          → JWT tokens
+jinja2               → Motor de plantillas (opcional)
+openpyxl             → Exportar a Excel (opcional)
+reportlab            → Generar PDFs (opcional)
+requests             → Cliente HTTP (testing)
+
+
+================================================================================
+                            CÓMO EXTENDER
+================================================================================
+
+AGREGAR NUEVO MÓDULO:
+1. Crear modelo en app/models/nuevo.py
+2. Crear router en app/routers/nuevo_router.py
+3. Importar y registrar en app/main.py
+4. Crear schema en app/schemas/nuevo_schema.py
+
+AGREGAR VISTA FRONTEND:
+1. Crear función renderNuevo() en spa-router.js
+2. Registrar: router.register('nuevo', renderNuevo)
+3. Agregar link en navbar (index.html)
+
+AGREGAR PÁGINA ESTÁTICA:
+1. Crear nuevo.html en templates/
+2. Servir con: app.get("/nuevo.html")
+
+================================================================================
+                            ESTADO DEL PROYECTO
+================================================================================
+
+✅ Completado:
+   - Estructura base profesional
+   - 8 módulos (usuarios, cotizaciones, máquinas, etc.)
+   - 7 tablas de base de datos
+   - API RESTful completa con CRUD
+   - Autenticación JWT
+   - Frontend SPA con enrutador
+   - Estilos responsivos
+   - Dashboard con estadísticas
+   - Scripts de inicialización
+
+⏳ Por implementar (opcional):
+   - Integración con gráficas (Chart.js, D3.js)
+   - Exportación a PDF/Excel
+   - Subida de archivos
+   - Búsqueda avanzada con filtros
+   - Notificaciones por email
+   - Interfaz de administración mejorada
+   - Temas personalizables
+
+
+================================================================================
+                            PRIMEROS PASOS
+================================================================================
+
+1. INSTALAR
+   Windows:   run.bat
+   Mac/Linux: ./run.sh
+
+2. INICIALIZAR BD
+   python init_db.py
+
+3. ACCEDER A DOCS
+   http://localhost:8000/docs
+
+4. TESTEAR API
+   python test_api.py
+
+5. EXPLORAR Y DESARROLLAR
+   Leer SETUP.md para más detalles
+
+
+================================================================================
+                         Proyecto creado: Diciembre 2024
+                      Sistema de Gestión de Carrocerías v1.0.0
+================================================================================

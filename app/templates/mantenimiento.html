@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="#" class="active">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="#" class="active">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 class="card-title">🔧 Mantenimiento de Maquinaria</h1>
+                <button class="btn btn-primary" onclick="abrirFormulario()">+ Nuevo Mantenimiento</button>
+            </div>
+
+            <!-- FILTROS -->
+            <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                <select id="filtroEstado">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="completado">Completado</option>
+                </select>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Máquina</th>
+                        <th>Tipo</th>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Costo MO (S/)</th>
+                        <th>Costo Repuestos (S/)</th>
+                        <th>Costo Total (S/)</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo Mantenimiento</h2>
+                <button class="modal-close" onclick="cerrarModal('modal')">&times;</button>
+            </div>
+            <form id="forma">
+                <div class="form-group">
+                    <label>Máquina</label>
+                    <select id="maquina" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="tipo" required>
+                            <option value="preventivo">Preventivo</option>
+                            <option value="correctivo">Correctivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" rows="3"></textarea>
+                </div>
+
+                <!-- SECCIÓN DE MANO DE OBRA -->
+                <fieldset style="border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; border-radius: 4px;">
+                    <legend style="padding: 0 0.5rem; font-weight: bold; color: #333;">🔨 Costos de Reparación</legend>
+                    
+                    <div class="form-group">
+                        <label>Técnico</label>
+                        <input type="text" id="tecnico_nombre" placeholder="Nombre del técnico">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Horas de Trabajo</label>
+                            <input type="number" id="horas_trabajo" step="0.5" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Tarifa Horaria (S/)</label>
+                            <input type="number" id="tarifa_horaria" step="0.01" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Costo MO (S/)</label>
+                            <input type="number" id="costo_mano_obra" step="0.01" readonly placeholder="0.00">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- SECCIÓN DE REPUESTOS -->
+                <fieldset style="border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; border-radius: 4px;">
+                    <legend style="padding: 0 0.5rem; font-weight: bold; color: #333;">🔧 Costo de Repuestos</legend>
+                    
+                    <div class="form-group">
+                        <label>Descripción del Repuesto</label>
+                        <textarea id="repuesto_descripcion" rows="2" placeholder="Ej: Pastillas de freno, rodamientos, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cantidad</label>
+                            <input type="number" id="repuesto_cantidad" step="0.1" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Precio Unitario (S/)</label>
+                            <input type="number" id="repuesto_precio_unitario" step="0.01" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Costo Repuestos (S/)</label>
+                            <input type="number" id="costo_repuestos" step="0.01" readonly placeholder="0.00">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- COSTO TOTAL -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="font-weight: bold; color: #d9534f;">Costo Total (S/)</label>
+                        <input type="number" id="costo_total" step="0.01" readonly placeholder="0.00" style="font-weight: bold; font-size: 1.1em; color: #d9534f;">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estado" required>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="completado">Completado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/mantenimiento.js?v=2024-12-09"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizaciones - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" class="active">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="procesos.html">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="#" class="active">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="procesos.html">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 class="card-title">📄 Cotizaciones</h1>
+                <button class="btn btn-primary" onclick="abrirFormularioCotizacion()">+ Nueva Cotización</button>
+            </div>
+
+            <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                <input type="text" id="filtroCliente" placeholder="Filtrar por cliente..." style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <select id="filtroEstado" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="aprobada">Aprobada</option>
+                    <option value="rechazada">Rechazada</option>
+                </select>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Descripción</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCotizaciones"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalVerCotizacion" class="modal">
+         <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+             <div class="modal-header">
+                 <h2 class="modal-title">Cotización</h2>
+                 <button class="modal-close" onclick="cerrarModal('modalVerCotizacion')">&times;</button>
+             </div>
+             <div id="contenidoCotizacion" style="padding: 2rem; background: white;"></div>
+             <div class="btn-group" style="padding: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                 <button class="btn btn-primary" onclick="imprimirCotizacion()">🖨️ Imprimir</button>
+                 <button class="btn btn-secondary" onclick="descargarPDF()">📥 Descargar PDF</button>
+                 <button class="btn btn-secondary" onclick="cerrarModal('modalVerCotizacion')">Cerrar</button>
+             </div>
+         </div>
+     </div>
+
+    <div id="modalCotizacion" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nueva Cotización</h2>
+                <button class="modal-close" onclick="cerrarModal('modalCotizacion')">&times;</button>
+            </div>
+
+            <form id="formCotizacion">
+                <h3>Datos del Cliente</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre Completo *</label>
+                        <input type="text" id="cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono">
+                    </div>
+                </div>
+
+                <h3>Detalles de la Carrocería</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo Carrocería *</label>
+                        <input type="text" id="tipo_carroceria" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Material</label>
+                        <input type="text" id="material">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Largo (m)</label>
+                        <input type="number" id="largo" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Ancho (m)</label>
+                        <input type="number" id="ancho" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Altura (m)</label>
+                        <input type="number" id="altura" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso Estimado (kg)</label>
+                        <input type="number" id="peso_estimado" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" rows="3"></textarea>
+                </div>
+
+                <h3>Costos</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Costo Material (S/)</label>
+                        <input type="number" id="costo_material" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Costo Mano Obra (S/)</label>
+                        <input type="number" id="costo_mano_obra" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Otros Costos (S/)</label>
+                        <input type="number" id="otros_costos" step="0.01" value="0">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar Cotización</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalCotizacion')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/cotizaciones.js?v=2024-12-09"></script>
+</body>
+</html>

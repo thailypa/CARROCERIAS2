@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesos Productivos - Sistema de Carrocerías</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .proceso-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .proceso-header-text {
+            font-size: 1.1rem;
+            color: #999;
+            margin: 0;
+        }
+        
+        .proceso-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 1400px) {
+            .proceso-flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .proceso-flow {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .proceso-card {
+            background: #f0f4f8;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: none;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e0e8f0;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .proceso-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            background: #f8fafb;
+            border-color: #1e90ff;
+        }
+        
+        .proceso-numero {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e90ff 0%, #1873d9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 6px 15px rgba(30, 144, 255, 0.35);
+            flex-shrink: 0;
+        }
+        
+        .proceso-nombre {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+        
+        .proceso-descripcion {
+            font-size: 0.93rem;
+            color: #666;
+            line-height: 1.7;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .tabla-container {
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-brand">🏭 Sistema de Carrocerías</div>
+        <div class="navbar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="cotizaciones.html">Cotizaciones</a>
+            <a href="maquinas.html">Máquinas</a>
+            <a href="#" class="active">Procesos</a>
+            <a href="mantenimiento.html">Mantenimiento</a>
+            <a href="usuarios.html">Usuarios</a>
+            <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="cotizaciones.html">📄 Cotizaciones</a></li>
+            <li><a href="maquinas.html">⚙️ Máquinas</a></li>
+            <li><a href="#" class="active">🔄 Procesos</a></li>
+            <li><a href="mantenimiento.html">🔧 Mantenimiento</a></li>
+            <li><a href="cronogramas.html">📅 Cronogramas</a></li>
+            <li><a href="costos.html">💰 Costos</a></li>
+            <li><a href="usuarios.html">👥 Usuarios</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 class="card-title">🔄 Procesos Productivos</h1>
+                <button class="btn btn-primary" onclick="abrirFormularioProceso()">+ Nuevo Proceso</button>
+            </div>
+
+            <!-- DIAGRAMA DE FLUJO -->
+            <div class="proceso-header">
+                <p class="proceso-header-text">Conoce cada etapa del proceso de fabricación de nuestras carrocerías de madera</p>
+            </div>
+            <div class="proceso-flow" id="diagramaProcesos"></div>
+
+            <!-- TABLA DE PROCESOS -->
+            <div class="tabla-container">
+                <h3 style="margin-bottom: 1.5rem;">Lista de Procesos:</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Orden</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Duración (hs)</th>
+                            <th>Personal</th>
+                            <th>Maquinaria</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProcesos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FORMULARIO -->
+    <div id="modalProceso" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo Proceso</h2>
+                <button class="modal-close" onclick="cerrarModal('modalProceso')">&times;</button>
+            </div>
+
+            <form id="formProceso">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Orden (número)</label>
+                        <input type="number" id="orden" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="tipo" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Corte">Corte</option>
+                            <option value="Conformado">Conformado</option>
+                            <option value="Soldadura">Soldadura</option>
+                            <option value="Acabado">Acabado</option>
+                            <option value="Pintura">Pintura</option>
+                            <option value="Control">Control</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Duración (horas)</label>
+                        <input type="number" id="duracion" step="0.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Maquinaria Requerida</label>
+                        <input type="text" id="maquinaria" placeholder="ej: Soldadora MIG, Cizalla">
+                    </div>
+                    <div class="form-group">
+                        <label>Personal Requerido</label>
+                        <input type="number" id="personal" min="1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Materiales Utilizados</label>
+                    <input type="text" id="materiales">
+                </div>
+
+                <div class="form-group">
+                    <label>Criterios de Aceptación</label>
+                    <textarea id="criterios" rows="2"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar Proceso</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalProceso')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js?v=2024-12-09"></script>
+    <script src="/static/js/procesos.js?v=2024-12-09"></script>
+</body>
+</html>
